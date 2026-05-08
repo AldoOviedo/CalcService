@@ -3,6 +3,8 @@ package com.example.calculatorservice.controller;
 
 import com.example.calculatorservice.model.Box;
 import com.example.calculatorservice.model.BoxResponse;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,10 +12,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/calculate")
 public class CalculationController {
 
-
+    private static final Logger logger = LogManager.getLogger(CalculationController.class);
 
     @PostMapping
     public ResponseEntity<BoxResponse> calculate(@RequestBody Box box){
+
+        logger.info("inside calculate method, from calculator service");
+
         if (box.getHeight() <= 0 || box.getWidth() <= 0 ){
             return ResponseEntity.badRequest().build();
         }
